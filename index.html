@@ -1613,7 +1613,7 @@ function buildChecklist(opt) {       // opt: {country, holder: "nri"|"oci", purp
 /* ---------- Enquiry message ---------- */
 function enquiryMessage(e) {
   var lines = ["Hello Tavishi Wealth,", "", "I would like to book a private conversation.", ""];
-  if (e.name) lines.push("Name: " + e.name);
+  if (e.name) lines.push("Name: " + e.name); if (e.phone && e.phone.trim()) lines.push("Mobile: " + e.phone.trim());
   var where = [e.city, e.country].filter(Boolean).join(", ");
   if (where || e.status) lines.push("Based in: " + (where || "not given") + (e.status ? " (" + e.status + ")" : ""));
   if (e.range) lines.push("Looking to invest: " + e.range);
@@ -2361,7 +2361,7 @@ function store(key, value) {
 
 const state = {
   view: "", route: "",
-  enquiry: { step: 0, name: "", city: "", country: "India", status: "Resident Indian", range: "", channel: "WhatsApp", time: "", topic: "", consent: false },
+  enquiry: { step: 0, name: "", phone: "", city: "", country: "India", status: "Resident Indian", range: "", channel: "WhatsApp", time: "", topic: "", consent: false },
   openInsight: null,
   cons: { unit: "cr", values: Object.assign({}, ASSET_EXAMPLE), example: true, drawn: false },
   mirror: { amount: 10000000, years: 10, rate: 7, tax: 30, inflation: 5 },
@@ -3291,7 +3291,7 @@ function renderEnquiry(moveFocus) {
   };
   if (E.step === 0) {
     html = '<h2 class="h2" tabindex="-1">Who should we speak with?</h2>' +
-      '<div class="field"><label for="enq-name">Your name</label><input class="input" id="enq-name" data-enq="name" type="text" autocomplete="name" maxlength="80" value="' + esc(E.name) + '"><p class="err" id="enq-err" aria-live="polite"></p></div>';
+      '<div class="field"><label for="enq-name">Your name</label><input class="input" id="enq-name" data-enq="name" type="text" autocomplete="name" maxlength="80" value="' + esc(E.name) + '"><p class="err" id="enq-err" aria-live="polite"></p></div>' + '<div class="field"><label for="enq-phone">Mobile number</label><input class="input" id="enq-phone" data-enq="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="With country code, for example +91" value="' + esc(E.phone || "") + '"></div>';
   } else if (E.step === 1) {
     html = '<h2 class="h2" tabindex="-1">Where are you based?</h2><div class="field-row">' +
       '<div class="field"><label for="enq-city">City</label><input class="input" id="enq-city" data-enq="city" type="text" autocomplete="address-level2" maxlength="60" value="' + esc(E.city) + '"></div>' +
@@ -3751,7 +3751,7 @@ start();
       if(g&&E.country==="India")E.country=g;}
     var chans=["WhatsApp","Phone call","Video call","Email"];
     var html='<form class="card card--lg simple-form" id="enquiry-simple" novalidate>'+
-      '<div class="field"><label for="sf-name">Your name <span class="req">(required)</span></label><input class="input" id="sf-name" data-enq="name" type="text" autocomplete="name" maxlength="80" value="'+esc(E.name)+'"><p class="err" id="sf-err" aria-live="polite"></p></div>'+
+      '<div class="field"><label for="sf-name">Your name <span class="req">(required)</span></label><input class="input" id="sf-name" data-enq="name" type="text" autocomplete="name" maxlength="80" value="'+esc(E.name)+'"><p class="err" id="sf-err" aria-live="polite"></p></div>'+'<div class="field"><label for="sf-phone">Mobile number</label><input class="input" id="sf-phone" data-enq="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="With country code, for example +91" value="'+esc(E.phone||"")+'"></div>'+
       '<div class="field-row"><div class="field"><label for="sf-city">City</label><input class="input" id="sf-city" data-enq="city" type="text" autocomplete="address-level2" maxlength="60" value="'+esc(E.city)+'"></div>'+
         '<div class="field"><label for="sf-country">Country</label><div class="select-wrap"><select class="select" id="sf-country" data-enq="country" autocomplete="country-name">'+
         ENQ_COUNTRIES.map(function(c){return "<option"+(c===E.country?" selected":"")+">"+esc(c)+"</option>";}).join("")+'</select></div></div></div>'+
