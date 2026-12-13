@@ -1720,7 +1720,7 @@ function shellHTML() {
 
   '<div class="cookie-bar" id="cookie-bar" hidden><div class="wrap cookie-in"><p>' +
     (SITE.analytics.enabled ? "We use essential storage only. Optional, privacy-first analytics stay off unless you allow them."
-      : "This site uses essential storage only. There is no tracking.") +
+      : "This site uses Google Analytics, through Google Tag Manager, to see how visitors use it.") +
     ' <a class="text-link" href="#cookies">Cookie policy</a></p><div class="cluster">' +
     (SITE.analytics.enabled ? '<button class="btn btn-sm" type="button" data-cookie="all">Allow analytics</button>' : "") +
     '<button class="btn btn-sm btn-primary" type="button" data-cookie="essential">' + (SITE.analytics.enabled ? "Essential only" : "Understood") + "</button></div></div></div>" +
@@ -2278,7 +2278,7 @@ function legalContent(id) {
       ["In brief", ["This policy explains what personal data " + C.legalName + " handles, why, and the choices you have. It is written with India’s Digital Personal Data Protection Act, 2023 and the rules made under it in view."]],
       ["This site", ["This site does not store your enquiry. The form writes a message on your device, and it reaches us only when you send it from your own WhatsApp or email.",
         "Figures you enter into the tools stay in your browser. They are not sent to us.",
-        "The site uses no advertising trackers."]],
+        "The site uses Google Analytics, through Google Tag Manager, to see how visitors use it, so Google receives that usage data. Our cookie policy explains what it collects. The site uses no advertising trackers."]],
       ["The profile summary", ["If you ask for a plain-words summary of your investor profile, your answers are sent to the AI service to write it. They do not include your name or contact details."]],
       ["What we collect, and why", ["Details you choose to send us: your name, your city and country, whether you are resident in India, a broad investment range, and how and when you would like to be contacted. We use them to reply to your enquiry.",
         "If you decide to invest, we collect the KYC details and documents the law requires, and use them only to complete KYC and carry out your instructions."]],
@@ -2300,10 +2300,10 @@ function legalContent(id) {
       ["Law", ["These terms are governed by the laws of India. The courts at Chandigarh have jurisdiction."]]
     ]},
     cookies: { title: "Cookie policy", blocks: [
-      ["What this site stores", ["Essential storage only. The site remembers one thing in your browser: that you have seen the storage notice.",
-        "It sets no advertising or tracking cookies."]],
+      ["What this site stores", ["The site itself remembers one thing in your browser: that you have seen the storage notice.",
+        "Google Analytics, loaded through Google Tag Manager, sets its own cookies to count visits and see how the site is used. The site sets no advertising cookies."]],
       ["Analytics", [SITE.analytics.enabled ? "Privacy-first analytics run only if you allow them in the storage notice. You can change your choice at any time by clearing this site’s data in your browser."
-        : "No analytics run on this site at present. If we add privacy-first analytics later, they will stay off unless you allow them."]],
+        : "This site uses Google Analytics, loaded through Google Tag Manager. It records the pages you visit, how far you scroll, the links and files you open, your use of forms and videos, your device and your broad location. Where you type an email address, phone number or postal address into a form, Google Analytics may also collect it. Google handles this data under its own privacy policy."]],
       ["Clearing it", ["You can clear what the site has stored at any time, from your browser’s settings."]]
     ]},
     grievance: { title: "Grievance redressal", blocks: [
